@@ -8,6 +8,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+// importing the package for command_runner
+import 'package:command_runner/command_runner.dart';
+
 import 'package:http/http.dart' as http;
 
 /// Current version of the Dartpedia CLI.
@@ -23,6 +26,10 @@ const String wikipediaHost = 'en.wikipedia.org';
 /// - `version`: Displays the application version.
 /// - `wikipedia <title>`: Fetches a Wikipedia article summary.
 Future<void> main(List<String> arguments) async {
+  // create an instance of your new CommandRunner and await its execution
+  var runner = CommandRunner();
+  await runner.run(arguments);
+  
   // No command or explicit help request: show usage instructions.
   if (arguments.isEmpty || arguments.first == 'help') {
     printUsage();
