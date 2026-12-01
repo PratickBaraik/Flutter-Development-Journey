@@ -29,48 +29,58 @@ Future<void> main(List<String> arguments) async {
   // create an instance of your new CommandRunner and await its execution
   var runner = CommandRunner();
   await runner.run(arguments);
-  
-  // No command or explicit help request: show usage instructions.
-  if (arguments.isEmpty || arguments.first == 'help') {
-    printUsage();
-    return;
-  }
 
-  // Display the installed CLI version.
-  if (arguments.first == 'version') {
-    print('Dartpedia CLI version $version');
-    return;
-  }
+  // // No command or explicit help request: show usage instructions.
+  // if (arguments.isEmpty || arguments.first == 'help') {
+  //   printUsage();
+  //   return;
+  // }
 
-  // Fetch and display a Wikipedia article summary.
-  if (arguments.first == 'dartpedia') {
-    // Use command-line arguments after `wikipedia`, if provided.
-    // Example: `dartpedia wikipedia Albert Einstein`
-    final title = arguments.length > 1
-        ? arguments.sublist(1).join(' ')
-        : await readArticleTitle();
+  // // Display the installed CLI version.
+  // if (arguments.first == 'version') {
+  //   print('Dartpedia CLI version $version');
+  //   return;
+  // }
 
-    // Treat blank input as missing input.
-    if (title == null || title.trim().isEmpty) {
-      printError('No article title provided.');
-      exitCode = 1;
-      return;
-    }
+  // // Fetch and display a Wikipedia article summary.
+  // if (arguments.first == 'dartpedia') {
+  //   // Use command-line arguments after `wikipedia`, if provided.
+  //   // Example: `dartpedia wikipedia Albert Einstein`
+  //   final title = arguments.length > 1
+  //       ? arguments.sublist(1).join(' ')
+  //       : await readArticleTitle();
 
-    final result = await fetchWikipediaSummary(title);
+  //   // Treat blank input as missing input.
+  //   if (title == null || title.trim().isEmpty) {
+  //     printError('No article title provided.');
+  //     exitCode = 1;
+  //     return;
+  //   }
 
-    // Print either the article summary or a user-friendly error.
-    print(result.message);
+  //   final result = await fetchWikipediaSummary(title);
 
-    // 0 = success, 1 = failure; useful for scripts and automation.
-    exitCode = result.isSuccess ? 0 : 1;
-    return;
-  }
+  //   // Print either the article summary or a user-friendly error.
+  //   print(result.message);
 
-  // Any unrecognized command is treated as invalid input.
-  printError('Unknown command: "${arguments.first}"');
-  printUsage();
-  exitCode = 1;
+  //   // 0 = success, 1 = failure; useful for scripts and automation.
+  //   exitCode = result.isSuccess ? 0 : 1;
+  //   return;
+  // }
+
+  // // Any unrecognized command is treated as invalid input.
+  // printError('Unknown command: "${arguments.first}"');
+  // printUsage();
+  // exitCode = 1;
+
+  final verboseOption = Option(
+    'verbose',
+    type: OptionType.flag,
+    abbr: 'v',
+    help: 'Display extra logging information.',
+  );
+
+  print('Defined option: ${verboseOption.name}');
+  print('Usage: ${verboseOption.usage}');
 }
 
 // ============================================================
