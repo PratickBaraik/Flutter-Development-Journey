@@ -72,15 +72,18 @@ Future<void> main(List<String> arguments) async {
   // printUsage();
   // exitCode = 1;
 
-  final verboseOption = Option(
-    'verbose',
-    type: OptionType.flag,
-    abbr: 'v',
-    help: 'Display extra logging information.',
-  );
+  // final verboseOption = Option(
+  //   'verbose',
+  //   type: OptionType.flag,
+  //   abbr: 'v',
+  //   help: 'Display extra logging information.',
+  // );
 
-  print('Defined option: ${verboseOption.name}');
-  print('Usage: ${verboseOption.usage}');
+  // print('Defined option: ${verboseOption.name}');
+  // print('Usage: ${verboseOption.usage}');
+
+  var commandRunner = CommandRunner()..addCommand(HelpCommand());
+  commandRunner.run(arguments);
 }
 
 // ============================================================
@@ -158,7 +161,7 @@ Future<ApiResult> fetchWikipediaSummary(String articleTitle) async {
       );
     }
 
-    // Wikipedia or an intermediary server is having a temporary issue.
+    // Wikipedia or an intermary server is having a temporary issue.
     if (response.statusCode >= 500) {
       return ApiResult.failure(
         'Wikipedia is temporarily unavailable. Please try again later.',
