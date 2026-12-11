@@ -82,7 +82,19 @@ Future<void> main(List<String> arguments) async {
   // print('Defined option: ${verboseOption.name}');
   // print('Usage: ${verboseOption.usage}');
 
-  var commandRunner = CommandRunner()..addCommand(HelpCommand());
+  var commandRunner = CommandRunner(
+    onError: (Object error) {
+      if (error is Error) {
+        throw error;
+      }
+      if (error is Exception) {
+        print(error);
+        // return;
+      }
+      // handle any other unexpected error type.
+      throw error;
+    },
+  )..addCommand(HelpCommand());
   commandRunner.run(arguments);
 }
 
