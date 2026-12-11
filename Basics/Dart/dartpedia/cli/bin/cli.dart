@@ -83,6 +83,9 @@ Future<void> main(List<String> arguments) async {
   // print('Usage: ${verboseOption.usage}');
 
   var commandRunner = CommandRunner(
+    onOutput: (String output) async {
+      await write(output);
+    },
     onError: (Object error) {
       if (error is Error) {
         throw error;

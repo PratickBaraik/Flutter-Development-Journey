@@ -9,7 +9,7 @@ import 'exceptions.dart';
 
 class CommandRunner {
   // adding a constructor that accepts the optional callback.
-  CommandRunner({this.onError});
+  CommandRunner({this.onError, this.onOutput});
 
   final Map<String, Command> _commands = <String, Command>{};
 
@@ -18,13 +18,20 @@ class CommandRunner {
 
   // defining the error property
   Future<void> Function(Object)? onError;
+  Future<void> Function(String)? onOutput;
+
   Future<void> run(List<String> input) async {
     // adding try/catch block
     try {
       final ArgResults results = parse(input);
       if (results.command != null) {
         Object? output = await results.command!.run(results);
-        print(output.toString());
+        // print(output.toString());
+        if (onOutput != null) {
+          await onOutput!(output.toString());
+        } else {
+          print(output.toString());
+        }
       }
     } on Exception catch (exception) {
       if (onError != null) {
